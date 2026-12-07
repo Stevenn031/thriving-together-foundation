@@ -38,10 +38,12 @@ section{padding:76px 0}
 .btn-ghost{border-color:currentColor}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-.logo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.2rem;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;background:transparent}
-nav{display:flex;gap:22px;align-items:center;overflow-x:auto}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;min-width:0}
+.logo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.2rem;line-height:1.15;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
+.logo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;display:block;background:transparent;flex:none}
+nav{display:flex;gap:22px;align-items:center;overflow-x:auto;flex:0 1 auto;min-width:0;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
 nav a{text-decoration:none;font-weight:500;font-size:.95rem;color:var(--muted);white-space:nowrap}
 nav a:hover{color:var(--primary)}
 .hero{position:relative;min-height:min(92vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--brand-black)}
@@ -79,6 +81,10 @@ nav a:hover{color:var(--primary)}
 form{display:grid;gap:14px}
 input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit}
 input:focus,textarea:focus{outline:2px solid var(--primary)}
+form button{border:0;cursor:pointer;font:inherit;font-weight:600}
+form button:disabled{opacity:.6;cursor:wait}
+.form-status{margin:0;font-size:.95rem;color:var(--primary)}
+.form-status.error{color:var(--brand-red)}
 .note{font-size:.9rem;color:var(--muted)}
 footer{background:var(--surface);border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.92rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}

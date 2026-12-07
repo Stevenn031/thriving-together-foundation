@@ -10,7 +10,7 @@
 </head>
 <body>
 <header><div class="wrap nav">
-  <a class="logo" href="#top"><img src="images/logo.png" width="48" height="48" alt="">Thriving Together Foundation </a>
+  <a class="logo" href="#top"><img src="images/logo.png" width="48" height="48" alt=""><span>Thriving Together Foundation</span></a>
   <nav><a href="#about">About</a><a href="#work">Our Work</a><a href="#involved">Get Involved</a><a href="#contact">Contact</a></nav>
 </div></header>
 
@@ -65,7 +65,7 @@
     <h2>Be part of the story.</h2>
     <p>Your gift of money, time or skills helps someone take their next step. Together, we can do more.</p>
     <div class="amounts"><span>$10</span><span>$25</span><span>$50</span><span>$100</span></div>
-    <div class="cta" style="justify-content:center"><a class="btn btn-accent" href="#contact">Donate</a><a class="btn btn-ghost" href="#contact">Volunteer</a><a class="btn btn-ghost" href="#contact">Partner with us</a></div>
+    <div class="cta" style="justify-content:center"><a class="btn btn-accent" href="#contact" data-interest="donate">Donate</a><a class="btn btn-ghost" href="#contact" data-interest="volunteer">Volunteer</a><a class="btn btn-ghost" href="#contact" data-interest="partner">Partner with us</a></div>
   </div>
 </div></section>
 
@@ -76,11 +76,13 @@
     <p>Questions, partnerships or ways to help? Send us a message and we’ll get back to you.</p>
     <p class="note">Follow our journey on Instagram: <a href="https://www.instagram.com/thriving__togetherfoundation/" target="_blank" rel="noopener"><strong>@thriving__togetherfoundation</strong></a></p>
   </div>
-  <form onsubmit="event.preventDefault();this.querySelector('button').textContent='Thank you! (demo form)'">
-    <input type="text" placeholder="Your name" required>
-    <input type="email" placeholder="Email address" required>
-    <textarea rows="4" placeholder="How would you like to get involved?"></textarea>
-    <button class="btn btn-accent" type="submit" style="border:0;cursor:pointer;font:inherit;font-weight:600">Send message</button>
+  <form id="contact-form" action="/contact" method="post">
+    <input type="text" name="name" placeholder="Your name" required maxlength="120" autocomplete="name">
+    <input type="email" name="email" placeholder="Email address" required maxlength="200" autocomplete="email">
+    <input type="hidden" name="interest" value="general">
+    <textarea name="message" rows="4" maxlength="4000" placeholder="How would you like to get involved?"></textarea>
+    <p class="form-status" role="status" hidden></p>
+    <button class="btn btn-accent" type="submit">Send message</button>
   </form>
 </div></section>
 </main>
@@ -89,5 +91,65 @@
   <div><strong style="color:var(--text)">Thriving Together Foundation</strong><br>#WhereHumanityMeetsHope</div>
   <div>© 2026 Thriving Together Foundation</div>
 </div></footer>
+<script>
+(function () {
+  var form = document.getElementById("contact-form");
+  var status = form.querySelector(".form-status");
+  var interest = form.querySelector("[name=interest]");
+  var message = form.querySelector("[name=message]");
+  var prompts = {
+    donate: "Tell us how you would like to give.",
+    volunteer: "Tell us how you would like to volunteer.",
+    partner: "Tell us about a partnership.",
+    general: "How would you like to get involved?"
+  };
+
+  document.querySelectorAll("[data-interest]").forEach(function (link) {
+    link.addEventListener("click", function () {
+      interest.value = link.getAttribute("data-interest");
+      message.placeholder = prompts[interest.value] || prompts.general;
+    });
+  });
+
+  if (new URLSearchParams(location.search).get("sent") === "1") {
+    status.hidden = false;
+    status.textContent = "Thank you. We have your message.";
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var button = form.querySelector("button");
+    status.hidden = true;
+    status.classList.remove("error");
+    button.disabled = true;
+    fetch("/contact", {
+      method: "POST",
+      headers: { "Accept": "application/json", "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams(new FormData(form))
+    }).then(function (response) {
+      return response.json().then(function (body) {
+        return { ok: response.ok, body: body };
+      });
+    }).then(function (result) {
+      status.hidden = false;
+      if (result.ok && result.body.ok) {
+        form.reset();
+        interest.value = "general";
+        message.placeholder = prompts.general;
+        status.textContent = "Thank you. We have your message.";
+      } else {
+        status.classList.add("error");
+        status.textContent = (result.body && result.body.error) || "Something went wrong. Please try again.";
+      }
+    }).catch(function () {
+      status.hidden = false;
+      status.classList.add("error");
+      status.textContent = "We could not reach the server. Start it with python3 app.py and try again.";
+    }).finally(function () {
+      button.disabled = false;
+    });
+  });
+})();
+</script>
 </body>
 </html>

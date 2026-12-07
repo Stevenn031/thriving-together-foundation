@@ -1,5 +1,13 @@
 Thriving Together Foundation website
 
-index.html  - main page (open in any browser)
-css/style.css - styles; brand colours are the variables at the top (:root)
-images/ - add your logo and photos here
+Run the site with Python 3:
+
+    python3 app.py
+
+Then open http://127.0.0.1:8080
+
+index.html     - main page
+css/style.css  - styles; brand colours are the variables at the top (:root)
+images/        - logo and photos
+app.py         - serves the site and saves contact messages
+data/messages.jsonl - messages from the contact form (created when someone writes in)
