@@ -6,12 +6,13 @@
 <title>Thriving Together Foundation</title>
 <link rel="icon" href="images/logo.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <header><div class="wrap nav">
   <a class="logo" href="#top"><img src="images/logo.png" width="48" height="48" alt=""><span>Thriving Together Foundation</span></a>
-  <nav><a href="#about">About</a><a href="#work">Our Work</a><a href="#involved">Get Involved</a><a href="#contact">Contact</a></nav>
+  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+  <nav id="site-nav"><a href="#about">About</a><a href="#work">Our Work</a><a href="#involved">Get Involved</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -64,7 +65,7 @@
     <div class="eyebrow" style="color:var(--accent)">Get involved</div>
     <h2>Be part of the story.</h2>
     <p>Your gift of money, time or skills helps someone take their next step. Together, we can do more.</p>
-    <div class="amounts"><span>$10</span><span>$25</span><span>$50</span><span>$100</span></div>
+    <div class="amounts" role="group" aria-label="Gift amount"><button type="button" data-interest="donate" data-amount="$10">$10</button><button type="button" data-interest="donate" data-amount="$25">$25</button><button type="button" data-interest="donate" data-amount="$50">$50</button><button type="button" data-interest="donate" data-amount="$100">$100</button></div>
     <div class="cta" style="justify-content:center"><a class="btn btn-accent" href="#contact" data-interest="donate">Donate</a><a class="btn btn-ghost" href="#contact" data-interest="volunteer">Volunteer</a><a class="btn btn-ghost" href="#contact" data-interest="partner">Partner with us</a></div>
   </div>
 </div></section>
@@ -74,16 +75,23 @@
     <div class="eyebrow">Contact</div>
     <h2>Let’s thrive together.</h2>
     <p>Questions, partnerships or ways to help? Send us a message and we’ll get back to you.</p>
-    <p class="note">Email us at <a href="mailto:thrivingtogetherfoundation@gmail.com"><strong>thrivingtogetherfoundation@gmail.com</strong></a></p>
-    <a class="social" href="https://www.instagram.com/thriving__togetherfoundation/" target="_blank" rel="noopener noreferrer" aria-label="Thriving Together Foundation on Instagram" title="Instagram">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
-    </a>
+    <div class="socials">
+      <a class="social" href="mailto:thrivingtogetherfoundation@gmail.com" aria-label="Email thrivingtogetherfoundation@gmail.com" title="Gmail">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+      </a>
+      <a class="social" href="https://www.instagram.com/thriving__togetherfoundation/" target="_blank" rel="noopener noreferrer" aria-label="Thriving Together Foundation on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="social" href="https://www.tiktok.com/@thriving__togetherfoundation" target="_blank" rel="noopener noreferrer" aria-label="Thriving Together Foundation on TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.01-.18z"/></svg>
+      </a>
+    </div>
   </div>
   <form id="contact-form" action="/contact" method="post">
-    <input type="text" name="name" placeholder="Your name" required maxlength="120" autocomplete="name">
-    <input type="email" name="email" placeholder="Email address" required maxlength="200" autocomplete="email">
+    <input type="text" name="name" placeholder="Your name" aria-label="Your name" required maxlength="120" autocomplete="name">
+    <input type="email" name="email" placeholder="Email address" aria-label="Email address" required maxlength="200" autocomplete="email">
     <input type="hidden" name="interest" value="general">
-    <textarea name="message" rows="4" maxlength="4000" placeholder="How would you like to get involved?"></textarea>
+    <textarea name="message" rows="4" maxlength="4000" placeholder="How would you like to get involved?" aria-label="How would you like to get involved?"></textarea>
     <p class="form-status" role="status" hidden></p>
     <button class="btn btn-accent" type="submit">Send message</button>
   </form>
@@ -91,7 +99,19 @@
 </main>
 
 <footer><div class="wrap">
-  <div><strong style="color:var(--text)">Thriving Together Foundation</strong><br>#WhereHumanityMeetsHope<br><a href="mailto:thrivingtogetherfoundation@gmail.com">thrivingtogetherfoundation@gmail.com</a></div>
+  <div class="footer-brand"><div class="footer-id"><strong>Thriving Together Foundation</strong><span>#WhereHumanityMeetsHope</span></div>
+    <div class="socials">
+      <a class="social" href="mailto:thrivingtogetherfoundation@gmail.com" aria-label="Email thrivingtogetherfoundation@gmail.com" title="Gmail">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
+      </a>
+      <a class="social" href="https://www.instagram.com/thriving__togetherfoundation/" target="_blank" rel="noopener noreferrer" aria-label="Thriving Together Foundation on Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.9" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a class="social" href="https://www.tiktok.com/@thriving__togetherfoundation" target="_blank" rel="noopener noreferrer" aria-label="Thriving Together Foundation on TikTok" title="TikTok">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1v-3.5a6.37 6.37 0 0 0-.79-.05A6.34 6.34 0 0 0 3.15 15a6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.34-6.34V8.75a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1.01-.18z"/></svg>
+      </a>
+    </div>
+  </div>
   <div>© 2026 Thriving Together Foundation</div>
 </div></footer>
 <script>
@@ -109,8 +129,15 @@
 
   document.querySelectorAll("[data-interest]").forEach(function (link) {
     link.addEventListener("click", function () {
-      interest.value = link.getAttribute("data-interest");
-      message.placeholder = prompts[interest.value] || prompts.general;
+      var kind = link.getAttribute("data-interest");
+      var amount = link.getAttribute("data-amount");
+      interest.value = kind;
+      message.placeholder = prompts[kind] || prompts.general;
+      document.querySelectorAll("[data-amount]").forEach(function (button) {
+        button.classList.toggle("is-selected", button === link);
+        button.setAttribute("aria-pressed", button === link ? "true" : "false");
+      });
+      if (amount && !message.value.trim()) message.value = "I would like to give " + amount + ".";
     });
   });
 
@@ -151,6 +178,23 @@
     }).finally(function () {
       button.disabled = false;
     });
+  });
+
+  var toggle = document.querySelector(".menu-toggle");
+  var siteNav = document.getElementById("site-nav");
+  function setMenu(open) {
+    document.body.classList.toggle("menu-open", open);
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  }
+  toggle.addEventListener("click", function () {
+    setMenu(!document.body.classList.contains("menu-open"));
+  });
+  siteNav.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () { setMenu(false); });
+  });
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") setMenu(false);
   });
 })();
 </script>
