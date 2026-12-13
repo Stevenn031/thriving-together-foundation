@@ -16,11 +16,13 @@ Start the site:
 
 Then open http://127.0.0.1:8080
 
-Receipts are sent from the no-reply Gmail account. Copy .env.example
-to .env and set SMTP_PASSWORD to that account's App Password. Replies
-go to thrivingtogetherfoundation@gmail.com. The receipt is an HTML
-email: a banner, the person's message, a reply button, and the
-community links.
+Each saved message is emailed to thrivingtogetherfoundation@gmail.com
+from the no-reply Gmail account. Reply to that copy to write back to
+the person. They also get a receipt, and replies to the receipt come
+to the foundation inbox. Copy .env.example to .env and set
+SMTP_PASSWORD to the no-reply account's App Password. The receipt is
+an HTML email: a banner, the person's message, a reply button, and
+the community links.
 
 The local database is postgresql://ttf:ttf@127.0.0.1:5432/thriving_together
 Override it with the DATABASE_URL environment variable on a hosted server.

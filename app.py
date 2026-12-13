@@ -142,7 +142,7 @@ class SiteHandler(SimpleHTTPRequestHandler):
         except psycopg.Error as exc:
             print(f"Could not save contact: {exc}")
             return "We could not save your message just now. Please email us instead.", 503
-        send_receipt(name, email, interest, message)
+        send_contact_mail(name, email, interest, message)
         return "", 200
 
     def _reply(self, status, payload):
@@ -309,38 +309,105 @@ def render_receipt(name, interest, message):
     return plain, page
 
 
-def send_receipt(name, email, interest, message=""):
-    if not SMTP_PASSWORD:
-        print("SMTP_PASSWORD is not set, so no receipt was sent.")
-        return
-    plain, page = render_receipt(name, interest, message)
+def render_inbox_copy(name, email, interest, message):
+    """Short note for the foundation inbox, with the visitor's own words."""
+    safe_name = " ".join(name.split()) or "Someone"
+    label = INTEREST_LABELS.get(interest, "getting involved")
+    quote = message.strip() or "(No message was typed.)"
+    shown_name = html.escape(safe_name)
+    shown_email = html.escape(email)
+    shown_quote = html.escape(quote).replace("\n", "<br>")
+    reply_link = html.escape(f"mailto:{email}", quote=True)
+    plain = (
+        f"{safe_name} wrote through the website about {label}.\n\n"
+        f"Name: {safe_name}\n"
+        f"Email: {email}\n"
+        f"About: {label}\n\n"
+        f"{quote}\n\n"
+        "Reply to this email to write back to them.\n"
+    )
+    page = f"""<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"></head>
+<body style="margin:0;padding:24px;background:#f4f6f8;font-family:Arial,Helvetica,sans-serif;color:#17324a;">
+  <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;background:#ffffff;">
+    <tr><td style="padding:28px 32px;font-size:18px;line-height:1.5;">
+      <p style="margin:0 0 16px;font-size:22px;line-height:1.3;font-weight:700;">{shown_name} wrote through the website about {html.escape(label)}.</p>
+      <p style="margin:0 0 8px;"><strong>Name:</strong> {shown_name}</p>
+      <p style="margin:0 0 8px;"><strong>Email:</strong> <a href="{reply_link}" style="color:#1a73e8;">{shown_email}</a></p>
+      <p style="margin:0 0 16px;"><strong>About:</strong> {html.escape(label)}</p>
+      <p style="margin:0 0 16px;">{shown_quote}</p>
+      <p style="margin:0;">Reply to this email to write back to them.</p>
+    </td></tr>
+  </table>
+</body>
+</html>
+"""
+    return plain, page
+
+
+def _letter(subject, recipient, reply_to, plain, page, with_images=False):
     letter = EmailMessage()
-    letter["Subject"] = RECEIPT_SUBJECT
+    letter["Subject"] = " ".join(subject.split())
     letter["From"] = f"Thriving Together Foundation <{SMTP_USER}>"
-    letter["To"] = email
-    letter["Reply-To"] = REPLY_TO
+    letter["To"] = recipient
+    letter["Reply-To"] = reply_to
     letter.set_content(plain)
     letter.add_alternative(page, subtype="html")
-    html_part = letter.get_payload()[1]
-    html_part.add_related(
-        (ROOT / "images" / "logo.png").read_bytes(),
-        maintype="image",
-        subtype="png",
-        cid="<logo>",
-    )
-    html_part.add_related(
-        (ROOT / "images" / "hero.jpg").read_bytes(),
-        maintype="image",
-        subtype="jpeg",
-        cid="<hero>",
-    )
+    if with_images:
+        html_part = letter.get_payload()[1]
+        html_part.add_related(
+            (ROOT / "images" / "logo.png").read_bytes(),
+            maintype="image",
+            subtype="png",
+            cid="<logo>",
+        )
+        html_part.add_related(
+            (ROOT / "images" / "hero.jpg").read_bytes(),
+            maintype="image",
+            subtype="jpeg",
+            cid="<hero>",
+        )
+    return letter
+
+
+def deliver(letters):
+    if not SMTP_PASSWORD:
+        print("SMTP_PASSWORD is not set, so no email was sent.")
+        return
     try:
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=20) as smtp:
             smtp.starttls()
             smtp.login(SMTP_USER, SMTP_PASSWORD)
-            smtp.send_message(letter)
+            for letter in letters:
+                try:
+                    smtp.send_message(letter)
+                except smtplib.SMTPException as exc:
+                    print(f"Could not send email to {letter['To']}: {exc}")
     except (OSError, smtplib.SMTPException) as exc:
-        print(f"Could not send receipt: {exc}")
+        print(f"Could not send email: {exc}")
+
+
+def send_contact_mail(name, email, interest, message=""):
+    inbox_plain, inbox_page = render_inbox_copy(name, email, interest, message)
+    receipt_plain, receipt_page = render_receipt(name, interest, message)
+    deliver([
+        _letter(
+            f"New message from {' '.join(name.split())}",
+            REPLY_TO,
+            email,
+            inbox_plain,
+            inbox_page,
+        ),
+        _letter(
+            RECEIPT_SUBJECT,
+            email,
+            REPLY_TO,
+            receipt_plain,
+            receipt_page,
+            with_images=True,
+        ),
+    ])
 
 
 def prepare_database():
