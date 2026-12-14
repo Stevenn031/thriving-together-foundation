@@ -167,7 +167,7 @@ class SiteHandler(SimpleHTTPRequestHandler):
 
 
 INSTAGRAM_URL = "https://www.instagram.com/thriving__togetherfoundation/"
-TIKTOK_URL = "https://www.tiktok.com/@thriving__togetherfoundation"
+TIKTOK_URL = "https://www.tiktok.com/@thriving.together.f?_r=1&_t=ZS-9CC1HV37J81"
 RECEIPT_SUBJECT = "We received your message"
 
 
@@ -294,7 +294,7 @@ def render_receipt(name, interest, message):
       <h2 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:700;">Join the community channels:</h2>
       <ul style="margin:0 0 28px;padding:0 0 0 22px;font-size:18px;line-height:1.7;">
         <li>Instagram: <a href="{INSTAGRAM_URL}" style="color:#1a73e8;text-decoration:underline;">@thriving__togetherfoundation</a></li>
-        <li>TikTok: <a href="{TIKTOK_URL}" style="color:#1a73e8;text-decoration:underline;">@thriving__togetherfoundation</a></li>
+        <li>TikTok: <a href="{html.escape(TIKTOK_URL, quote=True)}" style="color:#1a73e8;text-decoration:underline;">@thriving.together.f</a></li>
         <li>Email: <a href="{reply_link}" style="color:#1a73e8;text-decoration:underline;">{shown_reply}</a></li>
       </ul>
       <p style="margin:0;font-size:18px;line-height:1.5;font-weight:700;">Thriving Together Foundation exists to bring hope where it is needed most. Guided by faith and compassion, we tackle hunger, mental health, gender inequality and climate change. Every person deserves the chance to flourish, and we do our best work side by side.</p>
