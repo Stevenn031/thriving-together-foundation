@@ -6,7 +6,7 @@
 <title>Thriving Together Foundation</title>
 <link rel="icon" href="images/logo.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <header><div class="wrap nav">
@@ -22,7 +22,7 @@
     <p class="brand">Thriving Together Foundation</p>
     <h1>Where humanity meets hope.</h1>
     <p>We work to end hunger, protect mental health, advance gender equality and care for our planet, so that every person and community can thrive.</p>
-    <div class="cta"><a class="btn btn-accent" href="#involved">Donate today</a><a class="btn btn-ghost" href="#work">Our agendas</a></div>
+    <div class="cta"><a class="btn btn-accent" href="#paybill" data-interest="donate">Donate today</a><a class="btn btn-ghost" href="#work">Our agendas</a></div>
   </div>
 </section>
 
@@ -66,7 +66,14 @@
     <h2>Be part of the story.</h2>
     <p>Your gift of money, time or skills helps someone take their next step. Together, we can do more.</p>
     <div class="amounts" role="group" aria-label="Gift amount"><button type="button" data-interest="donate" data-amount="$10">$10</button><button type="button" data-interest="donate" data-amount="$25">$25</button><button type="button" data-interest="donate" data-amount="$50">$50</button><button type="button" data-interest="donate" data-amount="$100">$100</button></div>
-    <div class="cta" style="justify-content:center"><a class="btn btn-accent" href="#contact" data-interest="donate">Donate</a><a class="btn btn-ghost" href="#contact" data-interest="volunteer">Volunteer</a><a class="btn btn-ghost" href="#contact" data-interest="partner">Partner with us</a></div>
+    <div class="cta" style="justify-content:center"><a class="btn btn-accent" href="#paybill" data-interest="donate">Donate</a><a class="btn btn-ghost" href="#contact" data-interest="volunteer">Volunteer</a><a class="btn btn-ghost" href="#contact" data-interest="partner">Partner with us</a></div>
+    <div id="paybill" class="paybill" hidden>
+      <p>Send your gift with M-Pesa to Co-operative Bank.</p>
+      <dl>
+        <div><dt>Paybill Number</dt><dd>400200</dd></div>
+        <div><dt>Account Number</dt><dd>42248</dd></div>
+      </dl>
+    </div>
   </div>
 </div></section>
 
@@ -94,6 +101,7 @@
     <textarea name="message" rows="4" maxlength="4000" placeholder="How would you like to get involved?" aria-label="How would you like to get involved?"></textarea>
     <p class="form-status" role="status" hidden></p>
     <button class="btn btn-accent" type="submit">Send message</button>
+    <p class="note">Your name, email, and message are kept so the foundation can reply, and are not sold.</p>
   </form>
 </div></section>
 </main>
@@ -138,6 +146,7 @@
         button.setAttribute("aria-pressed", button === link ? "true" : "false");
       });
       if (amount && !message.value.trim()) message.value = "I would like to give " + amount + ".";
+      if (kind === "donate" && !amount) document.getElementById("paybill").hidden = false;
     });
   });
 

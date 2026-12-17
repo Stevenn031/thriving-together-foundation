@@ -81,12 +81,19 @@ nav a:hover{color:var(--primary)}
 .amounts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
 .amounts button{padding:10px 20px;border:2px solid var(--accent);border-radius:999px;font:inherit;font-weight:600;color:inherit;background:transparent;cursor:pointer}
 .amounts button.is-selected{background:var(--accent);color:var(--accent-ink)}
+.paybill{max-width:420px;margin:8px auto 0;padding:22px 22px 18px;border-radius:18px;background:#fff;color:var(--text);text-align:left}
+.paybill p{max-width:none;margin:0 0 16px;color:var(--muted);font-size:1rem}
+.paybill dl{margin:0;display:grid;gap:14px}
+.paybill div{margin:0}
+.paybill dt{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.paybill dd{margin:2px 0 0;font-size:1.75rem;font-weight:700;letter-spacing:.04em;font-variant-numeric:tabular-nums}
 form{display:grid;gap:14px}
 input,textarea{width:100%;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;font-size:max(16px,1rem)}
 input:focus,textarea:focus{outline:2px solid var(--primary)}
 form button{border:0;cursor:pointer;font:inherit;font-weight:600}
 form button:disabled{opacity:.6;cursor:wait}
 .form-status{margin:0;font-size:.95rem;color:var(--primary)}
+form .note{margin:0}
 .form-status.error{color:var(--brand-red)}
 .note{font-size:.9rem;color:var(--muted)}
 .note a,footer a{overflow-wrap:anywhere}

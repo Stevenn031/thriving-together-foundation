@@ -171,136 +171,121 @@ TIKTOK_URL = "https://www.tiktok.com/@thriving.together.f?_r=1&_t=ZS-9CC1HV37J81
 RECEIPT_SUBJECT = "We received your message"
 
 
+PAYBILL_NUMBER = "400200"
+ACCOUNT_NUMBER = "42248"
+
+
 def render_receipt(name, interest, message):
-    """HTML receipt laid out like an event invitation: banner, details, about, reply, channels."""
+    """HTML receipt in a letter layout: header, note, ways to take part, and the paybill."""
     safe_name = " ".join(name.split()) or "friend"
     label = INTEREST_LABELS.get(interest, "getting involved")
     shown_name = html.escape(safe_name)
     shown_reply = html.escape(REPLY_TO)
-    quote = " ".join(message.split())
+    quote = message.strip()
     if quote:
-        detail = html.escape(quote)
+        detail = html.escape(quote).replace("\n", "<br>")
+        plain_quote = quote
     else:
         detail = f"You wrote to us about {html.escape(label)}."
+        plain_quote = f"You wrote to us about {label}."
     reply_link = html.escape(f"mailto:{REPLY_TO}?subject=Re: {RECEIPT_SUBJECT}", quote=True)
+    tiktok_href = html.escape(TIKTOK_URL, quote=True)
 
     plain = (
-        f"Hello {safe_name},\n\n"
+        f"Dear {safe_name},\n\n"
         "Thank you for writing to Thriving Together Foundation. "
         f"We have your message about {label}, and we will get back to you.\n\n"
-        f"Your message\n{quote or f'You wrote to us about {label}.'}\n\n"
-        f"Reply\n{REPLY_TO}\n\n"
-        "About Thriving Together Foundation\n"
-        "We work to end hunger, protect mental health, advance gender equality "
-        "and care for our planet, so that every person and community can thrive.\n"
-        "- Zero Hunger. Food on the table, and support for lasting food security.\n"
-        "- Mental Health. Safe spaces, listening, and support for healing.\n"
-        "- Gender Equality. Equal opportunity for women, girls, and everyone.\n"
-        "- Climate and Environment. Conservation, tree planting, and climate action.\n\n"
-        "We'll be in touch.\n\n"
-        f"Reply: {REPLY_TO}\n\n"
-        "Join the community channels:\n"
-        f"- Instagram: {INSTAGRAM_URL}\n"
-        f"- TikTok: {TIKTOK_URL}\n"
-        f"- Email: {REPLY_TO}\n\n"
-        "Thriving Together Foundation exists to bring hope where it is needed most. "
-        "We listen first, partner locally, and measure what matters.\n\n"
+        f"Your message\n{plain_quote}\n\n"
+        "How you can be part of it\n"
+        "1. Give your time. Tell us how you would like to volunteer.\n"
+        "2. Partner with us. Bring a skill, a group, or an organisation alongside the work.\n"
+        "3. Send a gift. Use the M-Pesa paybill below. It is paid into the foundation’s Co-operative Bank account.\n\n"
+        f"M-Pesa paybill: {PAYBILL_NUMBER}\n"
+        f"Account number: {ACCOUNT_NUMBER}\n\n"
         "With care,\n"
         "Thriving Together Foundation\n"
         "Where humanity meets hope\n"
+        f"Email: {REPLY_TO}\n"
+        f"Instagram: {INSTAGRAM_URL}\n"
+        f"TikTok: {TIKTOK_URL}\n\n"
+        "You are receiving this because you wrote to Thriving Together Foundation through the website.\n"
     )
 
     page = f"""<!DOCTYPE html>
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head>
-<body style="margin:0;padding:0;background:#f4f6f8;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f8;">
-<tr><td align="center" style="padding:24px 12px;">
-<table role="presentation" width="640" cellpadding="0" cellspacing="0" style="width:640px;max-width:640px;background:#ffffff;">
+<body style="margin:0;padding:0;background:#e7eaf6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#e7eaf6;">
+<tr><td align="center" style="padding:28px 12px;font-family:Arial,Helvetica,sans-serif;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#ffffff;">
   <tr>
-    <td style="background:#111111;padding:28px 32px;">
-      <table role="presentation" cellpadding="0" cellspacing="0"><tr>
-        <td style="padding-right:16px;" valign="middle">
-          <img src="cid:logo" width="72" height="72" alt="Thriving Together Foundation" style="display:block;width:72px;height:72px;border:0;border-radius:36px;">
-        </td>
-        <td valign="middle" style="font-family:Arial,Helvetica,sans-serif;color:#ffffff;">
-          <div style="font-size:28px;line-height:1.1;font-weight:700;">Thriving Together</div>
-          <div style="font-size:18px;line-height:1.3;font-weight:400;color:#d7d7d7;">Foundation</div>
-        </td>
-      </tr></table>
+    <td align="center" style="background:#1c2754;padding:36px 32px 32px;border-radius:18px 18px 0 0;">
+      <img src="cid:logo" width="72" height="72" alt="" style="display:block;width:72px;height:72px;border:0;border-radius:36px;margin:0 auto 16px;">
+      <div style="font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#c83484;">Thriving Together Foundation</div>
+      <div style="margin-top:10px;font-size:32px;line-height:1.15;font-weight:700;color:#ffffff;">We received your message</div>
+      <div style="margin-top:10px;font-size:16px;line-height:1.4;color:#d7def5;">Where humanity meets hope.</div>
     </td>
   </tr>
   <tr>
-    <td style="padding:0;line-height:0;font-size:0;">
-      <img src="cid:hero" width="640" alt="Community members planting trees and sharing food together outdoors" style="display:block;width:100%;max-width:640px;height:auto;border:0;">
+    <td style="padding:32px 36px 8px;color:#1c1c1c;font-size:16px;line-height:1.65;">
+      <p style="margin:0 0 16px;">Dear {shown_name},</p>
+      <p style="margin:0 0 16px;">Thank you for writing to Thriving Together Foundation. We have your message about {html.escape(label)}, and we will get back to you.</p>
+      <p style="margin:0 0 16px;">We work so that people can eat, heal, stand as equals, and care for the earth. Your note helps us know how you want to take part.</p>
     </td>
   </tr>
   <tr>
-    <td style="padding:36px 40px 8px;font-family:Arial,Helvetica,sans-serif;color:#17324a;">
-      <h1 style="margin:0 0 28px;font-size:28px;line-height:1.25;font-weight:700;">Thank you, {shown_name}. We received your message about {html.escape(label)}.</h1>
-      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 28px;">
-        <tr>
-          <td width="56" valign="top" style="padding-top:2px;font-size:28px;line-height:1;">&#128197;</td>
-          <td valign="top" style="font-family:Arial,Helvetica,sans-serif;color:#17324a;">
-            <div style="font-size:22px;line-height:1.3;font-weight:700;">Your message</div>
-            <div style="margin-top:6px;font-size:18px;line-height:1.45;">{detail}</div>
-          </td>
-        </tr>
-      </table>
-      <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 8px;">
-        <tr>
-          <td width="56" valign="top" style="padding-top:2px;font-size:28px;line-height:1;">&#128205;</td>
-          <td valign="top" style="font-family:Arial,Helvetica,sans-serif;color:#17324a;">
-            <div style="font-size:22px;line-height:1.3;font-weight:700;">Reply</div>
-            <div style="margin-top:6px;font-size:18px;line-height:1.45;">
-              <a href="{reply_link}" style="color:#e3941a;text-decoration:underline;">{shown_reply}</a>
-            </div>
-          </td>
-        </tr>
+    <td style="padding:8px 36px 8px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f2fb;border-left:4px solid #c83484;border-radius:12px;">
+        <tr><td style="padding:18px 20px;font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;">
+          <div style="font-size:18px;line-height:1.3;font-weight:700;color:#c83484;">Your message</div>
+          <p style="margin:12px 0 0;font-size:16px;line-height:1.6;">{detail}</p>
+        </td></tr>
       </table>
     </td>
   </tr>
   <tr>
-    <td style="padding:28px 40px 8px;font-family:Arial,Helvetica,sans-serif;color:#17324a;">
-      <h2 style="margin:0 0 16px;font-size:26px;line-height:1.25;font-weight:700;">About Thriving Together Foundation</h2>
-      <p style="margin:0 0 16px;font-size:18px;line-height:1.5;">We work to end hunger, protect mental health, advance gender equality and care for our planet, so that every person and community can thrive. We listen first, partner locally, and measure what matters.</p>
-      <ul style="margin:0 0 20px;padding:0 0 0 22px;font-size:18px;line-height:1.5;">
-        <li style="margin:0 0 8px;">Zero Hunger. Food on the table, and support for lasting food security.</li>
-        <li style="margin:0 0 8px;">Mental Health. Safe spaces, listening, and support for healing.</li>
-        <li style="margin:0 0 8px;">Gender Equality. Equal opportunity for women, girls, and everyone.</li>
-        <li style="margin:0;">Climate and Environment. Conservation, tree planting, and climate action.</li>
-      </ul>
+    <td style="padding:28px 36px 8px;font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;">
+      <h2 style="margin:0 0 16px;font-size:22px;line-height:1.3;font-weight:700;">How you can be part of it</h2>
+      <p style="margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:700;color:#c83484;">1. Give your time</p>
+      <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Tell us how you would like to volunteer. We will write back and arrange the next step with you.</p>
+      <p style="margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:700;color:#c83484;">2. Partner with us</p>
+      <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Bring a skill, a group, or an organisation. We listen first, then work side by side.</p>
+      <p style="margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:700;color:#c83484;">3. Send a gift</p>
+      <p style="margin:0 0 16px;font-size:16px;line-height:1.6;">Use the M-Pesa paybill below. The gift is paid into the foundation’s Co-operative Bank account.</p>
     </td>
   </tr>
   <tr>
-    <td style="padding:8px 40px 8px;line-height:0;font-size:0;">
-      <img src="cid:hero" width="560" alt="" style="display:block;width:100%;max-width:560px;height:auto;border:0;">
+    <td style="padding:4px 36px 8px;">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f8ef;border:1px solid #c5d7b4;border-radius:12px;">
+        <tr><td align="center" style="padding:22px 18px;font-family:Arial,Helvetica,sans-serif;">
+          <div style="font-size:12px;line-height:1.4;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#386424;">M-Pesa paybill</div>
+          <div style="margin-top:8px;font-size:36px;line-height:1.1;font-weight:700;letter-spacing:.08em;color:#111111;">{PAYBILL_NUMBER}</div>
+          <div style="margin-top:8px;font-size:16px;line-height:1.4;color:#3e4560;">Account number {ACCOUNT_NUMBER}</div>
+          <div style="margin-top:8px;font-size:14px;line-height:1.4;color:#5c6570;">Every contribution is appreciated.</div>
+        </td></tr>
+      </table>
     </td>
   </tr>
   <tr>
-    <td style="padding:28px 40px 8px;font-family:Arial,Helvetica,sans-serif;color:#17324a;font-size:18px;line-height:1.5;">
-      We'll be in touch.
+    <td style="padding:28px 36px 8px;font-family:Arial,Helvetica,sans-serif;color:#1c1c1c;font-size:16px;line-height:1.65;">
+      <p style="margin:0 0 16px;">Whether you give time, a partnership, or a gift, we are glad you wrote. Reply to this email if you want to add anything.</p>
+      <p style="margin:0 0 4px;">With care,</p>
+      <p style="margin:0 0 4px;font-size:18px;font-weight:700;">Thriving Together Foundation</p>
+      <p style="margin:0 0 12px;"><a href="{reply_link}" style="color:#c83484;text-decoration:none;font-weight:700;">Where humanity meets hope</a></p>
+      <p style="margin:0 0 4px;"><strong>Email:</strong> <a href="{reply_link}" style="color:#586cd0;">{shown_reply}</a></p>
+      <p style="margin:0 0 4px;"><strong>Instagram:</strong> <a href="{INSTAGRAM_URL}" style="color:#586cd0;">@thriving__togetherfoundation</a></p>
+      <p style="margin:0;"><strong>TikTok:</strong> <a href="{tiktok_href}" style="color:#586cd0;">@thriving.together.f</a></p>
     </td>
   </tr>
   <tr>
-    <td align="center" style="padding:28px 40px 12px;font-family:Arial,Helvetica,sans-serif;color:#17324a;">
-      <div style="font-size:18px;line-height:1.4;font-weight:600;">Need to add something?</div>
-      <div style="height:16px;line-height:16px;font-size:16px;">&nbsp;</div>
-      <a href="{reply_link}" style="display:inline-block;background:#f5a623;color:#ffffff;font-size:16px;line-height:1;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:8px;">Reply</a>
-    </td>
-  </tr>
-  <tr>
-    <td style="padding:36px 40px 40px;font-family:Arial,Helvetica,sans-serif;color:#17324a;">
-      <h2 style="margin:0 0 12px;font-size:22px;line-height:1.3;font-weight:700;">Join the community channels:</h2>
-      <ul style="margin:0 0 28px;padding:0 0 0 22px;font-size:18px;line-height:1.7;">
-        <li>Instagram: <a href="{INSTAGRAM_URL}" style="color:#1a73e8;text-decoration:underline;">@thriving__togetherfoundation</a></li>
-        <li>TikTok: <a href="{html.escape(TIKTOK_URL, quote=True)}" style="color:#1a73e8;text-decoration:underline;">@thriving.together.f</a></li>
-        <li>Email: <a href="{reply_link}" style="color:#1a73e8;text-decoration:underline;">{shown_reply}</a></li>
-      </ul>
-      <p style="margin:0;font-size:18px;line-height:1.5;font-weight:700;">Thriving Together Foundation exists to bring hope where it is needed most. Guided by faith and compassion, we tackle hunger, mental health, gender inequality and climate change. Every person deserves the chance to flourish, and we do our best work side by side.</p>
+    <td align="center" style="background:#1c2754;padding:28px 24px;border-radius:0 0 18px 18px;">
+      <div style="font-size:14px;line-height:1.4;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#c83484;">Where humanity meets hope.</div>
+      <div style="margin-top:8px;font-size:14px;line-height:1.5;color:#ffffff;">Thriving Together Foundation</div>
+      <div style="margin-top:4px;font-size:13px;line-height:1.5;color:#d7def5;">Hunger. Mental health. Gender equality. The planet.</div>
     </td>
   </tr>
 </table>
+<p style="max-width:600px;margin:16px auto 0;font-size:12px;line-height:1.5;color:#5c6570;">You are receiving this because you wrote to Thriving Together Foundation through the website.</p>
 </td></tr>
 </table>
 </body>
@@ -361,12 +346,6 @@ def _letter(subject, recipient, reply_to, plain, page, with_images=False):
             maintype="image",
             subtype="png",
             cid="<logo>",
-        )
-        html_part.add_related(
-            (ROOT / "images" / "hero.jpg").read_bytes(),
-            maintype="image",
-            subtype="jpeg",
-            cid="<hero>",
         )
     return letter
 

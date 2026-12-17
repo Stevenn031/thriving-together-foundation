@@ -21,8 +21,8 @@ from the no-reply Gmail account. Reply to that copy to write back to
 the person. They also get a receipt, and replies to the receipt come
 to the foundation inbox. Copy .env.example to .env and set
 SMTP_PASSWORD to the no-reply account's App Password. The receipt is
-an HTML email: a banner, the person's message, a reply button, and
-the community links.
+an HTML letter: a header, the person's message, ways to take part,
+and the Co-operative Bank paybill 400200, account 42248.
 
 The local database is postgresql://ttf:ttf@127.0.0.1:5432/thriving_together
 Override it with the DATABASE_URL environment variable on a hosted server.
