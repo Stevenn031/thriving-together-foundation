@@ -57,9 +57,9 @@ nav a:hover{color:var(--primary)}
 .hero p{max-width:560px;font-size:1.15rem;opacity:.95}
 .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
 .grid{display:grid;gap:22px}
-.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.g3{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
 .g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:center;gap:48px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:28px;height:100%;box-sizing:border-box}
 .card .ico{width:48px;height:48px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:1.5rem;margin-bottom:16px}
 .card:nth-child(1) .ico{background:color-mix(in srgb, var(--brand-green) 18%, white); color:var(--brand-green)}
 .card:nth-child(2) .ico{background:color-mix(in srgb, var(--brand-blue) 18%, white); color:var(--brand-blue)}
@@ -94,12 +94,6 @@ form button{border:0;cursor:pointer;font:inherit;font-weight:600}
 form button:disabled{opacity:.6;cursor:wait}
 .form-status{margin:0;font-size:.95rem;color:var(--primary)}
 form .note{margin:0}
-.consent{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;line-height:1.45}
-.consent input{width:1.15rem;height:1.15rem;margin-top:.2rem;padding:0;border-radius:4px;flex:none;accent-color:var(--brand-green)}
-.consent input:checked{accent-color:#386424;background-color:#386424;border-color:#386424}
-.privacy h3{margin:1.4rem 0 .4rem;font-size:1.15rem}
-.privacy p{max-width:68ch}
-.privacy a{color:var(--brand-blue)}
 .form-status.error{color:var(--brand-red)}
 .note{font-size:.9rem;color:var(--muted)}
 .note a,footer a{overflow-wrap:anywhere}
@@ -128,6 +122,8 @@ footer .socials{margin-top:0;flex:none}
   nav a{padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
 }
 @media(max-width:640px){
+  .g3 .card{padding:20px 16px}
+
   section{padding:56px 0}
   .hero{min-height:min(88vh,720px);min-height:min(88dvh,720px)}
   .hero-content{padding:72px max(22px, env(safe-area-inset-right)) 56px max(22px, env(safe-area-inset-left))}

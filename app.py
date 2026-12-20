@@ -129,15 +129,13 @@ class SiteHandler(SimpleHTTPRequestHandler):
             return "Please add a valid email address.", 400
         if len(message) > 4000:
             return "Please shorten your message.", 400
-        if str(fields.get("privacy", "")).strip().lower() not in {"yes", "on", "true", "1"}:
-            return "Please confirm that you have read how we use your details.", 400
 
         try:
             with psycopg.connect(DATABASE_URL) as conn:
                 conn.execute(
                     """
-                    INSERT INTO contacts (name, email, interest, message, privacy_accepted_at)
-                    VALUES (%s, %s, %s, %s, now())
+                    INSERT INTO contacts (name, email, interest, message)
+                    VALUES (%s, %s, %s, %s)
                     """,
                     (name, email, interest, message),
                 )
@@ -210,9 +208,7 @@ def render_receipt(name, interest, message):
         f"Email: {REPLY_TO}\n"
         f"Instagram: {INSTAGRAM_URL}\n"
         f"TikTok: {TIKTOK_URL}\n\n"
-        "You are receiving this because you wrote to Thriving Together Foundation through the website. "
-        "We keep your details for 12 months so we can reply. To see, correct, or delete them, "
-        f"write to {REPLY_TO}.\n"
+        "You are receiving this because you wrote to Thriving Together Foundation through the website.\n"
     )
 
     page = f"""<!DOCTYPE html>
@@ -289,7 +285,7 @@ def render_receipt(name, interest, message):
     </td>
   </tr>
 </table>
-<p style="max-width:600px;margin:16px auto 0;font-size:12px;line-height:1.5;color:#5c6570;">You are receiving this because you wrote to Thriving Together Foundation through the website. We keep your details for 12 months so we can reply. To see, correct, or delete them, write to {shown_reply}.</p>
+<p style="max-width:600px;margin:16px auto 0;font-size:12px;line-height:1.5;color:#5c6570;">You are receiving this because you wrote to Thriving Together Foundation through the website.</p>
 </td></tr>
 </table>
 </body>
@@ -399,11 +395,6 @@ def prepare_database():
         for statement in statements:
             conn.execute(statement)
         _import_legacy_messages(conn)
-        removed = conn.execute(
-            "DELETE FROM contacts WHERE received_at < now() - interval '12 months'"
-        ).rowcount
-        if removed:
-            print(f"Deleted {removed} contact message(s) older than 12 months.")
 
 
 def _import_legacy_messages(conn):

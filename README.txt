@@ -23,8 +23,6 @@ to the foundation inbox. Copy .env.example to .env and set
 SMTP_PASSWORD to the no-reply account's App Password. The receipt is
 an HTML letter: a header, the person's message, ways to take part,
 and the Co-operative Bank paybill 400200, account 42248.
-Messages are kept for 12 months, then deleted. The contact form
-asks the person to read the privacy notice before it will save.
 
 The local database is postgresql://ttf:ttf@127.0.0.1:5432/thriving_together
 Override it with the DATABASE_URL environment variable on a hosted server.
