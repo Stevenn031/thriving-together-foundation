@@ -94,6 +94,12 @@ form button{border:0;cursor:pointer;font:inherit;font-weight:600}
 form button:disabled{opacity:.6;cursor:wait}
 .form-status{margin:0;font-size:.95rem;color:var(--primary)}
 form .note{margin:0}
+.consent{display:flex;align-items:flex-start;gap:10px;font-size:.95rem;line-height:1.45}
+.consent input{width:1.15rem;height:1.15rem;margin-top:.2rem;padding:0;border-radius:4px;flex:none;accent-color:var(--brand-green)}
+.consent input:checked{accent-color:#386424;background-color:#386424;border-color:#386424}
+.privacy h3{margin:1.4rem 0 .4rem;font-size:1.15rem}
+.privacy p{max-width:68ch}
+.privacy a{color:var(--brand-blue)}
 .form-status.error{color:var(--brand-red)}
 .note{font-size:.9rem;color:var(--muted)}
 .note a,footer a{overflow-wrap:anywhere}
