@@ -6,7 +6,7 @@
 <title>Thriving Together Foundation</title>
 <link rel="icon" href="images/logo.png" type="image/png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 <header><div class="wrap nav">
@@ -34,6 +34,16 @@
     <p>Our approach is simple: listen first, partner locally, and measure what matters.</p>
   </div>
   <div class="panel"><p>“Yea, though I walk through the valley of the shadow of death, I will fear no evil: for thou art with me.”<br><span style="font-family:Inter,sans-serif;font-size:.9rem;font-weight:600;letter-spacing:.08em">PSALMS 23:4</span></p></div>
+</div></section>
+
+<section id="team" class="team"><div class="wrap">
+  <button class="team-toggle" type="button" aria-expanded="false" aria-controls="team-details">
+    <span class="team-plus" aria-hidden="true">+</span>
+    <span class="team-label">Meet our team</span>
+  </button>
+  <div id="team-details" class="team-details" hidden>
+    <p>Details about the people who lead Thriving Together Foundation will be added here.</p>
+  </div>
 </div></section>
 
 <section id="work" class="soft"><div class="wrap">
@@ -187,6 +197,26 @@
     }).finally(function () {
       button.disabled = false;
     });
+  });
+
+  var teamToggle = document.querySelector(".team-toggle");
+  var teamDetails = document.getElementById("team-details");
+  var teamLabel = document.querySelector(".team-label");
+  function teamOpen() {
+    return teamToggle.getAttribute("aria-expanded") === "true";
+  }
+  function showStoryLabel(show) {
+    teamLabel.textContent = show || teamOpen() ? "Read our story" : "Meet our team";
+  }
+  teamToggle.addEventListener("mouseenter", function () { showStoryLabel(true); });
+  teamToggle.addEventListener("mouseleave", function () { showStoryLabel(false); });
+  teamToggle.addEventListener("focus", function () { showStoryLabel(true); });
+  teamToggle.addEventListener("blur", function () { showStoryLabel(false); });
+  teamToggle.addEventListener("click", function () {
+    var open = !teamOpen();
+    teamToggle.setAttribute("aria-expanded", open ? "true" : "false");
+    teamDetails.hidden = !open;
+    showStoryLabel(open);
   });
 
   var toggle = document.querySelector(".menu-toggle");

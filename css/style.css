@@ -39,7 +39,13 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;min-width:0}
 .menu-toggle{display:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--text);cursor:pointer;place-items:center;gap:5px}
-.menu-toggle:focus-visible,nav a:focus-visible,.social:focus-visible,.btn:focus-visible,.amounts button:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.menu-toggle:focus-visible,nav a:focus-visible,.social:focus-visible,.btn:focus-visible,.amounts button:focus-visible,.team-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+.team{background:#f6f4ef;padding:28px 0}
+.team-toggle{display:flex;align-items:center;gap:16px;width:100%;padding:8px 0;border:0;background:transparent;color:#111;font:inherit;font-size:1.35rem;font-weight:700;text-align:left;cursor:pointer}
+.team-plus{flex:none;width:56px;height:56px;border:2px dashed #111;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:400;line-height:1}
+.team-toggle[aria-expanded="true"] .team-plus{transform:rotate(45deg)}
+.team-details{margin-top:18px;padding:22px 24px;border-radius:18px;background:#fff;border:1px solid var(--line)}
+.team-details p{margin:0;color:var(--muted)}
 .menu-toggle span{display:block;width:20px;height:2px;border-radius:2px;background:currentColor}
 .logo{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:1.2rem;line-height:1.15;text-decoration:none;display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto}
 .logo span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
