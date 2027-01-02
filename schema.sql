@@ -41,3 +41,5 @@ CREATE TABLE IF NOT EXISTS event_registrations (
     name text NOT NULL,
     email text NOT NULL
 );
+
+

@@ -39,8 +39,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px;min-width:0}
 .menu-toggle{display:none;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:var(--text);cursor:pointer;place-items:center;gap:5px}
-.menu-toggle:focus-visible,nav a:focus-visible,.social:focus-visible,.btn:focus-visible,.amounts button:focus-visible,.team-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
-.team{background:#f6f4ef;padding:28px 0}
+.menu-toggle:focus-visible,nav a:focus-visible,.social:focus-visible,.btn:focus-visible,.team-toggle:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
 .team-toggle{display:flex;align-items:center;gap:16px;width:100%;padding:8px 0;border:0;background:transparent;color:#111;font:inherit;font-size:1.35rem;font-weight:700;text-align:left;cursor:pointer}
 .team-plus{flex:none;width:56px;height:56px;border:2px dashed #111;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:400;line-height:1}
 .team-toggle[aria-expanded="true"] .team-plus{transform:rotate(45deg)}
@@ -84,9 +83,6 @@ nav a:hover{color:var(--primary)}
 .steps li:nth-child(4)::before{background:var(--brand-red);color:#fff}
 .give{background:var(--brand-black);color:#fff;text-align:center;border-radius:26px;padding:60px 24px}
 .give p{max-width:540px;margin:0 auto 1.4em}
-.amounts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:24px}
-.amounts button{padding:10px 20px;border:2px solid var(--accent);border-radius:999px;font:inherit;font-weight:600;color:inherit;background:transparent;cursor:pointer}
-.amounts button.is-selected{background:var(--accent);color:var(--accent-ink)}
 .paybill{max-width:420px;margin:8px auto 0;padding:22px 22px 18px;border-radius:18px;background:#fff;color:var(--text);text-align:left}
 .paybill p{max-width:none;margin:0 0 16px;color:var(--muted);font-size:1rem}
 .paybill dl{margin:0;display:grid;gap:14px}
